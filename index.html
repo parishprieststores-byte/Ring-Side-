@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ringside</title><link rel="icon" href="data:,">
+<!-- Project note: 3D stage 1: ring, two wrestlers, referee, strike, throw, pin, kick out, rope break.
+v3: round controls, joystick, landscape, fixed body tilt, carry and slam, table, blood marks.
+v2: faster, impact effects and sound, dropkick, spear, push, rope dive, chair, count-out, chair DQ option.
+Next: submission, championship and practice modes, sound, offline install. -->
+<link rel="stylesheet" href="css/style.css">
+<header><label><span id="n0">You</span> <progress id="h0" max="100"></progress></label><button id="pause">Pause</button><label><span id="n1">Rival</span> <progress id="h1" max="100"></progress></label><button id="cust">Customize</button><button id="uni">Universe</button></header>
+<main><canvas id="c" aria-label="Wrestling ring"></canvas><div id="call" aria-live="assertive"></div><button id="view">Reset view</button></main>
+<nav><div id="stick" tabindex="0" role="application" aria-label="Movement stick, arrow keys also work"><i></i></div><div class="act"><button id="strike">Strike</button><button id="throw">Grapple</button><button id="pin">Pin</button><button id="jump">Drop kick</button><button id="spear">Spear</button><button id="push">Push</button><button id="act">Ropes</button><button id="tag" hidden>Tag</button></div></nav>
+<dialog id="menu"><p>Match paused</p><p><button type="button" id="dq">Chair: allowed</button></p><p><button type="button" id="blood">Blood: on</button></p><p><button type="button" id="full">Full screen</button></p><p><button type="button" id="snd">Sound: on</button></p><button type="button" id="resume">Resume match</button><p><button type="button" id="quit">Main menu</button></p></dialog>
+<dialog id="custom" aria-label="Customize players"><canvas id="pv" aria-label="Preview of the player being edited"></canvas><div id="form"><h2>Customize players</h2>
+<label>You play as <select id="me"></select></label><label>Your rival <select id="foe"></select></label><hr>
+<label>Edit player <select id="ed"></select></label><label>Name <input id="f_name" maxlength="14"></label>
+<label>Costume colour <input type="color" id="f_trunk"></label>
+<label>Hair style <select id="f_style"><option>Short</option><option>Bald</option><option>Long</option><option>Mohawk</option></select></label>
+<label>Build <select id="f_build"><option value="0.88">Lean</option><option value="1">Athletic</option><option value="1.18">Heavy</option></select></label>
+<button type="button" id="add">Add new player</button><button type="button" id="del">Delete this player</button><hr>
+<button type="button" id="go">Save and start new match</button><button type="button" id="cancel">Cancel</button></div></dialog>
+<dialog id="hub" aria-label="Main menu"><h2>Ringside universe</h2><p id="rec"></p><div class="modes"><button data-m="career">Career and title</button><button data-m="ex">Exhibition</button><button data-m="tag">Tag team</button><button data-m="royal">Battle royale</button><button data-m="cage">Steel cage</button><button data-m="blood">First blood</button><button data-m="ko">Knockout</button><button id="create">Create wrestler</button><button id="pickp">Select player</button></div><p><button type="button" id="back">Back to match</button></p></dialog>
+<dialog id="select" aria-label="Select your player"><canvas id="sv"></canvas><div id="strip"></div><div class="row"><button type="button" id="who"></button><button type="button" id="fight">Fight</button><button type="button" id="leave">Back</button></div></dialog>
+<dialog id="end"><p id="result"></p><button type="button" id="again">Wrestle again</button><p><button type="button" id="home">Main menu</button></p></dialog>
+<script src="js/renderer.js"></script>
+<script src="js/poses.js"></script>
+<script src="js/match.js"></script>
+<script src="js/wrestler.js"></script>
+<script src="js/arena.js"></script>
+<script src="js/loop.js"></script>
+<script src="js/menus.js"></script>
+</html>
